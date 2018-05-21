@@ -8,9 +8,10 @@
 
 * To start project in docker with cleaning previous docker containers:  
 ```
-$:>./scripts/docker_clean_start.sh    
+    $:>./scripts/docker_clean_start.sh    
 ```
 open application on [http://localhost:8085](http://localhost:8085)
+
 * To clean previous docker containers:  
 ```
     $:>./scripts/docker_clean.sh    
@@ -48,23 +49,24 @@ docker_env: "false"
 ```shell
     $:>mvn spring-boot:run -Pdebug
 ```
- connection port in debug mode for docker/localhost is `5005`   
+ connection port in debug mode for docker/localhost is `5005`
+ 
 * To change docker mysql db params change such params in files `docker-compose.yml`:
 ```yaml
-environment:
-  MYSQL_ROOT_PASSWORD: rootpassdocker
-  MYSQL_DATABASE: makeitfinemysqldocker
-  MYSQL_USER: makeitfineuser
-  MYSQL_PASSWORD: makeitfinepass
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassdocker
+      MYSQL_DATABASE: makeitfinemysqldocker
+      MYSQL_USER: makeitfineuser
+      MYSQL_PASSWORD: makeitfinepass
 ```
 and mainside/pom.xml docker profile
 ```xml
-  <properties>
-    <docker.ip>172.16.238.2</docker.ip>
-    <db.url>jdbc:mysql://${docker.ip}/makeitfinemysqldocker</db.url><!-- default port is 3306 -->
-    <db.username>makeitfineuser</db.username>
-    <db.password>makeitfinepass</db.password>
-  </properties>
+      <properties>
+        <docker.ip>172.16.238.2</docker.ip>
+        <db.url>jdbc:mysql://${docker.ip}/makeitfinemysqldocker</db.url><!-- default port is 3306 -->
+        <db.username>makeitfineuser</db.username>
+        <db.password>makeitfinepass</db.password>
+      </properties>
 ```
 * Application profiles keep by path: `mainside\src\main\resources\profiles`
 
