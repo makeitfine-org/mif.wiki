@@ -1,0 +1,86 @@
+# Usage project and useful description
+
+### Install and run project
+
+--------------------------
+
+##### Docker
+
+* To start project in docker with cleaning previous docker containers:  
+```
+$:>./scripts/docker_clean_start.sh    
+```
+open application on [http://localhost:8085](http://localhost:8085)
+* To clean previous docker containers:  
+```
+    $:>./scripts/docker_clean.sh    
+```
+
+##### Localhost
+
+    1.  Install MySQL db and create db with credentials:  
+    
+```shell
+    db name: makeitfinemysql
+    db user: makeitfinemysql
+    db.pass: makeitfine121
+```
+    2.  After execute in terminal:
+    
+```shell
+    $:>mvn clean    
+    $:>mvn process-resources flyway:clean flyway:migrate -pl mainside
+    $:>cd mainside    
+    $:>mvn spring-boot:run    
+```
+open application on [http://localhost:8080](http://localhost:8080)
+
+### Config
+
+--------------------------
+
+* To change docker for starting in `debug` mode change in docker-compose.yml file
+`docker_env: "true" to false`:
+```
+docker_env: "false"
+```
+* To start application locally in `debug` mode change last command in `1.2)` chapter to:
+```shell
+    $:>mvn spring-boot:run -Pdebug
+```
+ connection port in debug mode for docker/localhost is `5005`   
+* To change docker mysql db params change such params in files `docker-compose.yml`:
+```yaml
+environment:
+  MYSQL_ROOT_PASSWORD: rootpassdocker
+  MYSQL_DATABASE: makeitfinemysqldocker
+  MYSQL_USER: makeitfineuser
+  MYSQL_PASSWORD: makeitfinepass
+```
+and mainside/pom.xml docker profile
+```xml
+  <properties>
+    <docker.ip>172.16.238.2</docker.ip>
+    <db.url>jdbc:mysql://${docker.ip}/makeitfinemysqldocker</db.url><!-- default port is 3306 -->
+    <db.username>makeitfineuser</db.username>
+    <db.password>makeitfinepass</db.password>
+  </properties>
+```
+* Application profiles keep by path: `mainside\src\main\resources\profiles`
+
+### Continious Integration
+
+--------------------------
+
+* Now it's using [`CircleCI`](https://circleci.com/) service. Account used for manage CI is `x7warrior@gmail.com`.   
+For sign-in to CircleCI first login to bitbucket with `x7warrior` account in any browser 
+and in CirlceCi switch to `x7warrior` organization in page left-top.  
+* Maven `profile` used for config CI is `circleCI` in `mainside/pom.xml`  
+* To active `CircleCI` build add repo to `git`:
+```shell
+    $:> git remote add x7warrior git@bitbucket.org:x7warrior/makeitfinecircleci.git
+```
+and push code of branch for example `develop`:
+```shell
+    $:> git push x7warrior develop
+```
