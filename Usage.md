@@ -7,7 +7,8 @@
 ##### Docker
 
 * To start project in docker with cleaning previous docker containers  
-(sometime it's necessary to run command several times):  
+(sometime it's necessary to run command several times 
+or exit from output and enter to `j8m` container and run `tail -f /data/log.txt`):  
 ```
     $:>./scripts/docker_clean_start.sh    
 ```
