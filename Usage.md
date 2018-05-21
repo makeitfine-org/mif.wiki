@@ -6,7 +6,8 @@
 
 ##### Docker
 
-* To start project in docker with cleaning previous docker containers:  
+* To start project in docker with cleaning previous docker containers  
+(sometime it's necessary to run command several times):  
 ```
     $:>./scripts/docker_clean_start.sh    
 ```
