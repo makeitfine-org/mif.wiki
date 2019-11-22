@@ -10,13 +10,13 @@
 (sometime it's necessary to run command several times 
 or exit from output and enter to `j8m` container and run `tail -f /data/log.txt`):  
 ```
-    $:>./scripts/docker_clean_start.sh    
+    $:>./running/scripts/docker_clean_start.sh    
 ```
 open application on [http://localhost:8085](http://localhost:8085)
 
 * To clean previous docker containers:  
 ```
-    $:>./scripts/docker_clean.sh    
+    $:>./running/scripts/docker_clean.sh    
 ```
 
 ##### Localhost
