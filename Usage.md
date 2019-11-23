@@ -52,6 +52,8 @@ open application on [http://localhost:8080](http://localhost:8080)
 ```
 
         2.2. Copy `.bashrc`* to minikube VM>/home/docker
+        2.3. Create .profile in minikube VM>/home/docker
+        2.4. Add `source ~/.bashrc` line to .profile 
 [`.bashrc file *`](https://trello.com/c/tNnF8F9W/35-kubernetes-intro)
 
     3.  Execute script (create services and deployments): 
