@@ -38,6 +38,27 @@ open application on [http://localhost:8085](http://localhost:8085)
 ```
 open application on [http://localhost:8080](http://localhost:8080)
 
+##### Kubernetes
+
+    1.  Install Kubernetes (kubectl) 
+    2.  Install Minikube VM and config it:
+
+        2.1. Its configs:
+```   
+         - cpus: 2
+         - dashboard: true
+         - disk-size: 20g
+         - memory: 6144
+```
+
+        2.2. Copy `.bashrc`* to minikube VM>/home/docker
+[`.bashrc file *`](https://trello.com/c/tNnF8F9W/35-kubernetes-intro)
+
+    3.  Execute script (create services and deployments): 
+```shell
+    $:> ./running/scripts/kuber_deploys.sh
+```
+
 ### Config
 
 --------------------------
@@ -88,3 +109,4 @@ and push code of branch for example `develop`:
 ```shell
     $:> git push x7warrior develop
 ```
+        
