@@ -42,7 +42,12 @@ open application on [http://localhost:8080](http://localhost:8080)
 
     1.  Install Kubernetes (kubectl) 
     2.  Install Minikube VM and config it:
-
+        
+        Attention: It's possible to create configured Minikube VM by executing script:
+```shell
+    $:> ./running/scripts/minikube/cluster_creation.sh
+```        
+        OR create Minikuber VM by yourself with following steps:
         2.1. Its configs:
 ```   
          - cpus: 2
