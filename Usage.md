@@ -56,9 +56,17 @@ open application on [http://localhost:8080](http://localhost:8080)
         2.4. Add `source ~/.bashrc` line to .profile 
 [`.bashrc file *`](https://trello.com/c/tNnF8F9W/35-kubernetes-intro)
 
-    3.  Execute script (create services and deployments): 
+    3.  Execute one of the scripts (create services and deployments): 
 ```shell
+    - Create Kubernetes installation with two services (mysql and appside) 
+      and pod for each container
     $:> ./running/scripts/kuber_deploys.sh
+    
+    OR    
+
+    - Create Kubernetes installation with single service for all application 
+      and sigle pod for two containers (mysql and appside)
+    $:> ./running/scripts/kuber_single_pod_deploys.sh
 ```
 
 ### Config
