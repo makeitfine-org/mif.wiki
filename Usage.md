@@ -53,9 +53,14 @@ open application on [http://localhost:8080](http://localhost:8080)
 
         2.2. Copy `.bashrc`* to minikube VM>/home/docker
         2.3. Create .profile in minikube VM>/home/docker
-        2.4. Add `source ~/.bashrc` line to .profile (`read article`**)
+        2.4. Add `source ~/.bashrc` line to .profile (`read articles`** ***)
+            2.4.1 Copy files from localhot to minikube VM:
+```shell
+              $> scp -i $(minikube ssh-key) /home/joe/Downloads/bashrc  docker@$(minikube ip):/home/docker            
+```
 [`.bashrc file *`](https://trello.com/c/tNnF8F9W/35-kubernetes-intro)  
-[`read article**`](https://stackoverflow.com/questions/46086303/how-to-transfer-files-between-local-machine-and-minikube)
+[`read article 1 **`](https://stackoverflow.com/questions/46086303/how-to-transfer-files-between-local-machine-and-minikube)
+[`read article 2 ***`](https://www.ostechnix.com/fix-ecdsa-host-key-warning-error-arch-linux/)
 
     3.  Execute one of the scripts (create services and deployments): 
 ```shell
