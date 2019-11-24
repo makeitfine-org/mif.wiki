@@ -125,4 +125,10 @@ and push code of branch for example `develop`:
 ```shell
     $:> git push x7warrior develop
 ```
-        
+
+### Different abilities
+
+--------------------------
+
+* Swagger UI (localhost link example):  
+http://localhost:8080/swagger-ui.html#/
