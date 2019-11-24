@@ -53,8 +53,9 @@ open application on [http://localhost:8080](http://localhost:8080)
 
         2.2. Copy `.bashrc`* to minikube VM>/home/docker
         2.3. Create .profile in minikube VM>/home/docker
-        2.4. Add `source ~/.bashrc` line to .profile 
-[`.bashrc file *`](https://trello.com/c/tNnF8F9W/35-kubernetes-intro)
+        2.4. Add `source ~/.bashrc` line to .profile (`read article`**)
+[`.bashrc file *`](https://trello.com/c/tNnF8F9W/35-kubernetes-intro)  
+[`read article**`](https://stackoverflow.com/questions/46086303/how-to-transfer-files-between-local-machine-and-minikube)
 
     3.  Execute one of the scripts (create services and deployments): 
 ```shell
